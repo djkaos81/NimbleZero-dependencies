@@ -17,5 +17,6 @@ LIBGME_CONF_OPTS = -DGME_BUILD_SHARED=ON -DGME_BUILD_STATIC=OFF -DGME_BUILD_EXAM
 
 # 0001-*.patch: YM2413 by emu2413 (MIT, gme/ext/), instead of the release's stub
 # 0002-*.patch: gme_voice_levels(), voice meters of the Media Player for SPC, VGM and GYM
+# 0003-*.patch: VGM files with the AY-3-8910 and Konami SCC (MSX), by the KSS player's emulators
 
 $(eval $(cmake-package))

@@ -49,6 +49,10 @@ contents changed, and devices download only what changed.
     `0002-gme_voice_levels-voice-meters-for-SPC-VGM-and-GYM.patch`), for the voice meters
     of the Media Player 0.5.6: how loud each voice of an SPC, VGM or GYM has been since the
     last call. Built the same way as 0.2.3; the next Buildroot build needs both patches.
+  - 2026-11-28, evening: `nz-lib-libgme` 0.2.5 plays VGM files of MSX music, which use the
+    AY-3-8910 and the Konami SCC (patch `0003-Vgm_Emu-AY-3-8910-and-Konami-SCC.patch`: the
+    KSS player's emulators of the two chips; such files played silence before). Built the
+    same way; the next Buildroot build needs all three patches.
     **The sources of the 124 packages that are new or changed on this date are not in
     this directory** (631 MB; one archive is over GitHub's file limit for repositories):
     they are two release assets of the release `sources-0.2` of this repository, each
