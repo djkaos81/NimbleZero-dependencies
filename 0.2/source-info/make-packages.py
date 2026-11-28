@@ -196,6 +196,10 @@ for l in open(PROVIDED):
         if rel in fileset[deb] or "usr/" + rel in fileset[deb] or any(f.startswith(rel + "/") for f in fl):
             ver = info.get(src, {}).get("version", OSVER) if not src.startswith("@") else OSVER
             if claim and claim[0].strip(): ver = claim[0].strip().replace("@", ver)   # Debian's version, stated on purpose ("1:@": epoch + real version)
+            if not re.fullmatch(r"(\d+:)?[0-9][A-Za-z0-9.+~-]*", ver):
+                # dpkg refuses the whole package for a bad version in Provides (found
+                # 2026-11-28: portaudio's "190700_20210406"); state Debian's in provided.map
+                errors.append(f"{names}: version '{ver}' of {src} is not a Debian version; give one in provided.map")
             provides[deb] += [f"{n} (= {ver})" for n in names.split(",")]
 
 # ---- report --------------------------------------------------------------------------
@@ -252,7 +256,10 @@ def deb_contents(path):
     compression in use (ours are xz, the apps' are zstd)"""
     import subprocess
     try:
-        name = subprocess.run(["dpkg-deb", "-f", path, "Package"], check=True, capture_output=True, text=True).stdout.strip()
+        # read the name from the control file, not with dpkg-deb -f: that refuses a package
+        # whose control file dpkg cannot parse (an older publication may have one)
+        ctl = subprocess.run(["dpkg-deb", "--info", path, "control"], check=True, capture_output=True, text=True).stdout
+        name = next((l.split(":", 1)[1].strip() for l in ctl.splitlines() if l.startswith("Package:")), "")
         raw = subprocess.run(["dpkg-deb", "--fsys-tarfile", path], check=True, capture_output=True).stdout
     except (OSError, subprocess.CalledProcessError) as e: die(f"cannot read {path}: {e}")
     with tarfile.open(fileobj=io.BytesIO(raw)) as t:

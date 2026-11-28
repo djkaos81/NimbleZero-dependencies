@@ -832,20 +832,20 @@ Size: 197448
 SHA256: d4e581440e761c657cd982ddf93fab8106820c744550758dd5607d559344e27d
 
 Package: nz-lib-portaudio
-Version: 0.2.1
+Version: 0.2.2
 Architecture: arm64
 Maintainer: NimbleZero <https://github.com/djkaos81/NimbleZero>
 Installed-Size: 127
 Section: libs
 Priority: optional
-Provides: libportaudio2 (= 190700_20210406)
+Provides: libportaudio2 (= 19.7.0)
 NZ-Title: PortAudio
 NZ-Contents: portaudio 190700_20210406
-NZ-Digest: 657dcac50852d6dcf65569f097e6984f9a3acd46b8e9cdb0b53610ecc6f202a6
+NZ-Digest: 42f7c079d6f93bfac311d1fb8702b2df1f05ded1437d54758df0c437a336c52f
 Description: Audio I/O library (PortAudio)
-Filename: nz-lib-portaudio_0.2.1_arm64.deb
-Size: 38516
-SHA256: 9a2172e09e3bc6d3b8a35ffcc4a54880f8984c432236c2a5597e1aa30a883b42
+Filename: nz-lib-portaudio_0.2.2_arm64.deb
+Size: 38496
+SHA256: 4bdf2c84fd9f6bab279f9053debb3782251e872ae2bdfa809477f580db331c81
 
 Package: nz-lib-speexdsp
 Version: 0.2.1
