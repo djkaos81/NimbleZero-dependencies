@@ -528,20 +528,20 @@ Size: 1368864
 SHA256: 83cfa1a898fb6a842bc9d190e8bd4ca573725f3320d89a500ec4a05c30f8fec3
 
 Package: nz-lib-libgme
-Version: 0.2.5
+Version: 0.2.6
 Architecture: arm64
 Maintainer: NimbleZero <https://github.com/djkaos81/NimbleZero>
-Installed-Size: 296
+Installed-Size: 468
 Section: libs
 Priority: optional
 Provides: libgme0 (= 0.6.5)
 NZ-Title: libgme
-NZ-Contents: libgme 0.6.5
-NZ-Digest: db63d61524eb34007c1d50937b88dac9359b20141fb35171ec0495b85fe65a7d
-Description: Video game music library (libgme): NES, SNES, Genesis/VGM, Master System FM, MSX (AY, SCC), Game Boy, PC Engine, ZX Spectrum, Atari
-Filename: nz-lib-libgme_0.2.5_arm64.deb
-Size: 119332
-SHA256: e6c8f3e9dfe6218c67f6588f9c7cfcb98e0e5e93a28bf1cd57e372116e3f7a66
+NZ-Contents: libgme 0.6.5, ymfm
+NZ-Digest: b194d7d510feab525f853bd51c071a49ab6d125024736f5aee4e44757d16421b
+Description: Video game music library (libgme): NES, SNES, Genesis, MSX, Game Boy, PC Engine, ZX Spectrum, Atari; VGM files of Sega, MSX and Yamaha FM chips (arcade, PC-88/98, Neo Geo, AdLib)
+Filename: nz-lib-libgme_0.2.6_arm64.deb
+Size: 169408
+SHA256: 31618c25a47ac817eb845c0a048fef0a1ad09178b1f695afe79926911d3d3c59
 
 Package: nz-lib-libgpg-error
 Version: 0.2.1

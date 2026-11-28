@@ -53,6 +53,17 @@ contents changed, and devices download only what changed.
     AY-3-8910 and the Konami SCC (patch `0003-Vgm_Emu-AY-3-8910-and-Konami-SCC.patch`: the
     KSS player's emulators of the two chips; such files played silence before). Built the
     same way; the next Buildroot build needs all three patches.
+  - 2026-11-28, later: `nz-lib-libgme` 0.2.6 plays VGM files of the Yamaha FM chips of arcade
+    boards and computers (YM2151, YM2203, YM2608, YM2610/B, YM3526, YM3812, Y8950, YMF262)
+    with ymfm (BSD-3-Clause, Aaron Giles): patch `0004-Vgm_Emu-Yamaha-FM-chips-by-ymfm.patch`.
+    ymfm is a new definition, `nimblezero-package-definitions/ymfm/` (sources only, git
+    commit 81aec25, its own patch for muting and peaks; source in `sources-added/ymfm-81aec25`);
+    libgme depends on it and copies its sources into `gme/ext/ymfm` before configuring.
+    For the next Buildroot build: the external tree's Config.in must source
+    `package/ymfm/Config.in`, and `ymfm.hash` (not written yet: the git tarball is made by
+    Buildroot) needs the hash of that tarball and of `LICENSE`
+    (sha256 2d2e9213c170a9866c616fa85b6da993a6724e10befc61f468ed9bfb84c4691c).
+    libvgm was considered instead and not used: its own code has no licence.
     **The sources of the 124 packages that are new or changed on this date are not in
     this directory** (631 MB; one archive is over GitHub's file limit for repositories):
     they are two release assets of the release `sources-0.2` of this repository, each
