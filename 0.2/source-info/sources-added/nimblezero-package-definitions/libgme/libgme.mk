@@ -16,5 +16,6 @@ LIBGME_CONF_OPTS = -DGME_BUILD_SHARED=ON -DGME_BUILD_STATIC=OFF -DGME_BUILD_EXAM
 	-DGME_BUILD_TESTING=OFF -DGME_ENABLE_UBSAN=OFF -DGME_YM2612_EMU=Nuked
 
 # 0001-*.patch: YM2413 by emu2413 (MIT, gme/ext/), instead of the release's stub
+# 0002-*.patch: gme_voice_levels(), voice meters of the Media Player for SPC, VGM and GYM
 
 $(eval $(cmake-package))

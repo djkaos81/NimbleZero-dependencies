@@ -45,6 +45,10 @@ contents changed, and devices download only what changed.
     drives the emu2413 core (MIT) that libgme already includes for the NES VRC7. This one
     package was built outside the Buildroot tree with the same toolchain (Bootlin
     2025.08-1) and Buildroot's flags; the next Buildroot build of the set must have the patch.
+  - 2026-11-28, later still: `nz-lib-libgme` 0.2.4 adds `gme_voice_levels()` (patch
+    `0002-gme_voice_levels-voice-meters-for-SPC-VGM-and-GYM.patch`), for the voice meters
+    of the Media Player 0.5.6: how loud each voice of an SPC, VGM or GYM has been since the
+    last call. Built the same way as 0.2.3; the next Buildroot build needs both patches.
     **The sources of the 124 packages that are new or changed on this date are not in
     this directory** (631 MB; one archive is over GitHub's file limit for repositories):
     they are two release assets of the release `sources-0.2` of this repository, each
