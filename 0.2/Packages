@@ -1564,3 +1564,19 @@ Description: Library for international domain names (libidn2)
 Filename: nz-lib-libidn2_0.2.1_arm64.deb
 Size: 67824
 SHA256: 2882d0358caa809f8c5563db80adf971c9234dde944eaa5f146fc198beca10a8
+
+Package: nz-lib-xsf
+Version: 0.2.1
+Architecture: arm64
+Maintainer: NimbleZero <https://github.com/djkaos81/NimbleZero>
+Installed-Size: 2009
+Section: libs
+Priority: optional
+Provides: libnzxsf1 (= 1.0.1)
+NZ-Title: xSF music
+NZ-Contents: nz-lib-xsf 1.0.1
+NZ-Digest: 23abca49c20e4d19db5502b4d3a5e376eccf20fb07c79ab18c9badbb89f42c69
+Description: PlayStation, PlayStation 2, Nintendo DS, Game Boy Advance and Nintendo 64 music library (libnzxsf): PSF, PSF2, 2SF, GSF and USF files, for the Media Player
+Filename: nz-lib-xsf_0.2.1_arm64.deb
+Size: 337900
+SHA256: 4523221011fba52b8b7cdcf0ad29042146a1e238e6291dedf6b1d661fc5f378c

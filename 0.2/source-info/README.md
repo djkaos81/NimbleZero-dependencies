@@ -64,6 +64,12 @@ contents changed, and devices download only what changed.
     Buildroot) needs the hash of that tarball and of `LICENSE`
     (sha256 2d2e9213c170a9866c616fa85b6da993a6724e10befc61f468ed9bfb84c4691c).
     libvgm was considered instead and not used: its own code has no licence.
+  - 2026-11-29: `nz-lib-xsf` 0.2.1 (libnzxsf.so.1, nz-lib-xsf 1.0.1): PSF, PSF2, 2SF, GSF and
+    USF music for the Media Player (its package depends on `libnzxsf1`). NimbleZero's own
+    library of the Audacious psf/xsf engines, viogsf, lazyusf2 and psflib; built outside the
+    Buildroot build with the set's toolchain. Source and build steps:
+    `sources-added/nz-lib-xsf-1.0.1/` (no Buildroot definition yet). A later make-packages
+    run must carry it over, or a Buildroot definition be written from BUILD.txt.
     **The sources of the 124 packages that are new or changed on this date are not in
     this directory** (631 MB; one archive is over GitHub's file limit for repositories):
     they are two release assets of the release `sources-0.2` of this repository, each
