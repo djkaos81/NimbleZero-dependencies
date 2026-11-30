@@ -70,7 +70,9 @@ for raw in open(GROUPS):
     if m: cur = groups.setdefault(m.group(1), {}); continue
     if cur is None or "=" not in line: die("groups.conf: bad line: " + raw)
     k, v = line.split("=", 1); cur[k.strip()] = (cur.get(k.strip(), "") + " " + v.strip()).strip()
-base_roots = set(groups.pop("base", {}).get("roots", "").split())
+base_conf = groups.pop("base", {})
+base_roots = set(base_conf.get("roots", "").split())
+base_links = base_conf.get("links", "").split()   # globs: links that stay in the base (see below)
 for g in list(base_roots) + [p for c in groups.values() for p in c.get("packages", "").split()]:
     if g not in target_pkgs: die(f"groups.conf names '{g}', which this build does not contain")
 
@@ -138,6 +140,33 @@ for root, dirs, files in os.walk(T):
         else: unowned += 1
         (deb_files[dst] if dst else base_files).append(rel)
 
+# Links Buildroot did not name.  Its file list has only the files that changed while a
+# package was installed, so a link that a rebuild left as it was (libgme.so.0 ->
+# libgme.so.0.6.5) is in no list and stayed in the base while the library went into a
+# package.  Found 2026-11-29: dev24's base had libgme's two links, the published
+# nz-lib-libgme has them too, and dpkg's guard refused it.  A link in the base that points
+# at a packaged file now goes into that package (also through a chain of links), unless
+# [base] links = GLOB... keeps it in the base on purpose.
+pkg_of = {f: deb for deb, fl in deb_files.items() for f in fl}
+moved_links = []; kept_links = []
+while True:
+    moved = 0
+    for rel in list(base_files):
+        fp = os.path.join(T, rel)
+        if not os.path.islink(fp): continue
+        to = os.readlink(fp)
+        to = to.lstrip("/") if to.startswith("/") else os.path.normpath(os.path.join(os.path.dirname(rel), to))
+        deb = pkg_of.get(to)
+        if deb is None: continue
+        if any(fnmatch.fnmatch("/" + rel, g) for g in base_links):
+            if rel not in kept_links: kept_links.append(rel)
+            continue
+        base_files.remove(rel); deb_files[deb].append(rel); pkg_of[rel] = deb; moved_links.append(f"{rel} -> {deb}"); moved += 1
+    if not moved: break
+for m in moved_links: print("make-packages: link not in Buildroot's file list, goes with its file: " + m, file=sys.stderr)
+unused = [g for g in base_links if not any(fnmatch.fnmatch("/" + r, g) for r in kept_links)]
+if unused: die("groups.conf [base] links matches no link to a packaged file: " + " ".join(unused))
+
 if orphan_files: die('in the build, but neither the base nor any group needs them: ' + ', '.join(f'{p} ({n} files)' for p, n in sorted(orphan_files.items())))
 
 # ---- ELF dependencies ----------------------------------------------------------------
@@ -167,7 +196,13 @@ def reg(files, tag):
     for rel in files:
         b = os.path.basename(rel)
         if ".so" in b and "/python" not in rel: where.setdefault(b, tag)
-reg(base_files, None)
+# a link kept in the base on purpose stands for the package of its file
+reg([f for f in base_files if f not in kept_links], None)
+for rel in kept_links:
+    to = os.readlink(os.path.join(T, rel)); to = to.lstrip("/") if to.startswith("/") else os.path.normpath(os.path.join(os.path.dirname(rel), to))
+    while to not in pkg_of and os.path.islink(os.path.join(T, to)):
+        t2 = os.readlink(os.path.join(T, to)); to = t2.lstrip("/") if t2.startswith("/") else os.path.normpath(os.path.join(os.path.dirname(to), t2))
+    reg([rel], pkg_of[to])
 for deb, fl in deb_files.items(): reg(fl, deb)
 errors = []; auto_dep = collections.defaultdict(set); why = {}
 def scan(files, me):

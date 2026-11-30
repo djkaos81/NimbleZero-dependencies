@@ -93,6 +93,12 @@ contents changed, and devices download only what changed.
     the archives' `sources/` directories, licences are in `licence-manifest.csv`.
     `licence-manifest.csv`, `licences.tar.gz`, `buildroot.config` and the other build
     files here describe the build of 2026-11-28.
+- 2026-11-30: `nz-pipewire-bluetooth` 0.2.1, Bluetooth audio for PipeWire: PipeWire's
+  Bluetooth plugin (from PipeWire 1.2.8 as above, built with SBC), SBC 2.1 (new, source in
+  `sources-added/sbc-2.1`), and NimbleZero's WirePlumber setting and volume follower
+  (`nimblezero-package-definitions/nz-pipewire-conf/files/`). From a build of the same
+  tree as 2026-11-28 with SBC added (`buildroot.config`, `groups.conf` updated); the other
+  packages of that build were unchanged and are not republished.
 - How NimbleZero builds the packages that are not in Buildroot (fonts, pygame, PipeWire
   start-up): `sources-added/nimblezero-package-definitions/`.
 - NimbleZero's own files in these packages (start script and settings for PipeWire,

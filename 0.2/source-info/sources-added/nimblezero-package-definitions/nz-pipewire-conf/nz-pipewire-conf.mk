@@ -11,6 +11,8 @@ define NZ_PIPEWIRE_CONF_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0755 $(@D)/S50pipewire $(TARGET_DIR)/etc/init.d/S50pipewire
 	$(INSTALL) -D -m 0644 $(@D)/pulse-nz.conf $(TARGET_DIR)/usr/share/pipewire/pipewire-pulse.conf.d/10-nz.conf
 	$(INSTALL) -D -m 0644 $(@D)/wireplumber-nz.conf $(TARGET_DIR)/usr/share/wireplumber/wireplumber.conf.d/10-nz.conf
+	$(INSTALL) -D -m 0644 $(@D)/wireplumber-nz-bluetooth.conf $(TARGET_DIR)/usr/share/wireplumber/wireplumber.conf.d/20-nz-bluetooth.conf
+	$(INSTALL) -D -m 0755 $(@D)/S51nz-sink-volume $(TARGET_DIR)/etc/init.d/S51nz-sink-volume
 endef
 
 $(eval $(generic-package))
