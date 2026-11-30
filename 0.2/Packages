@@ -16,21 +16,21 @@ Size: 35688
 SHA256: 971b001197b2f4457d779b1112910dd919c4fe78062482eb225a60fced5d0f96
 
 Package: nz-bluez
-Version: 0.2.1
+Version: 0.2.2
 Architecture: arm64
 Maintainer: NimbleZero <https://github.com/djkaos81/NimbleZero>
-Installed-Size: 3786
+Installed-Size: 4830
 Section: dependency
 Priority: optional
 Depends: nz-lib-dbus (>= 0.2.2), nz-lib-libglib2 (>= 0.2.2)
 Provides: bluez (= 5.79), libbluetooth3 (= 5.79)
 NZ-Title: BlueZ (Bluetooth)
 NZ-Contents: bluez5_utils 5.79
-NZ-Digest: fe4deba177ab639d006fc3b0ff174d52b9fb55e44067bbdee1a21a1b0fa68871
-Description: Bluetooth service and tools: bluetoothd, bluetoothctl, btmon, hciattach; switch it in Services
-Filename: nz-bluez_0.2.1_arm64.deb
-Size: 872712
-SHA256: a038d2b9bd6dd9594ab1fd61b6ce498c00f3075175939d0ef13623af94baea7a
+NZ-Digest: b255236447ae9db9152e74ad387014604dc2dc042881c724a554b49c67b6a492
+Description: Bluetooth service and tools: bluetoothd, bluetoothctl, btmon, hciattach; switch it in Options > Connections
+Filename: nz-bluez_0.2.2_arm64.deb
+Size: 1085372
+SHA256: ab22b14723ee3fab5d1b355941fdf0260608a551b56825b863ad1a71c9ffbbeb
 
 Package: nz-camera-tools
 Version: 0.2.2
