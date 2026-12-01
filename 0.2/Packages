@@ -1582,18 +1582,18 @@ Size: 337900
 SHA256: 4523221011fba52b8b7cdcf0ad29042146a1e238e6291dedf6b1d661fc5f378c
 
 Package: nz-pipewire-bluetooth
-Version: 0.2.1
+Version: 0.2.2
 Architecture: arm64
 Maintainer: NimbleZero <https://github.com/djkaos81/NimbleZero>
-Installed-Size: 1092
+Installed-Size: 1093
 Section: dependency
 Priority: optional
-Depends: nz-bluez (>= 0.2.1), nz-lib-dbus (>= 0.2.2), nz-lib-libglib2 (>= 0.2.2), nz-lib-opus (>= 0.2.2), nz-libpulse (>= 0.2.3), nz-pipewire (>= 0.2.2)
+Depends: nz-bluez (>= 0.2.2), nz-lib-dbus (>= 0.2.2), nz-lib-libglib2 (>= 0.2.2), nz-lib-opus (>= 0.2.2), nz-libpulse (>= 0.2.3), nz-pipewire (>= 0.2.2)
 NZ-Title: Bluetooth audio
 NZ-Contents: sbc 2.1
-NZ-Digest: 1d6d0819e72cbddf4532c77abafaf6d2516625396f274bbc73356c8411259067
+NZ-Digest: 2990ed1a09053bf3d200f9ec2fd1c2781040a411c5ef664d6898d664c05c8f81
 Description: Bluetooth headphones and speakers for PipeWire (SBC, SBC-XQ; mSBC for headsets); set them up in Options > Connections
-Filename: nz-pipewire-bluetooth_0.2.1_arm64.deb
-Size: 294812
-SHA256: 8a34087614d503041548ed684df7ca303883ca99dcadde9f7f8752d65a9ac829
+Filename: nz-pipewire-bluetooth_0.2.2_arm64.deb
+Size: 295324
+SHA256: b45b34a5cfa6d7853b7dc5590ce6c2dc6f234e510d3242f7f52ce07acc264ca5
 
